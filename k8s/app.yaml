@@ -1,0 +1,125 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pulsewindow
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: pulsewindow-redis
+  namespace: pulsewindow
+type: Opaque
+stringData:
+  redis-password: pulsewindow-local
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pulsewindow
+  namespace: pulsewindow
+data:
+  STATE_REDIS_ADDR: state-redis-master:6379
+  CACHE_REDIS_ADDR: cache-redis-master:6379
+  GOMAXPROCS: "1"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pulsewindow
+  namespace: pulsewindow
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: pulsewindow}
+  template:
+    metadata:
+      labels: {app: pulsewindow}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: /metrics
+    spec:
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+      containers:
+        - name: app
+          image: pulsewindow:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {name: http, containerPort: 8080}
+            - {name: debug, containerPort: 6060}
+          envFrom:
+            - configMapRef: {name: pulsewindow}
+          env:
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pulsewindow-redis
+                  key: redis-password
+          resources:
+            requests: {cpu: 25m, memory: 32Mi}
+            limits: {cpu: "1", memory: 128Mi}
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 3
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pulsewindow
+  namespace: pulsewindow
+spec:
+  selector: {app: pulsewindow}
+  ports:
+    - {name: http, port: 8080, targetPort: http}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: pulsewindow
+  namespace: pulsewindow
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: pulsewindow
+                port: {number: 8080}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: pulsewindow
+  namespace: pulsewindow
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: pulsewindow}
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 70}
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 60
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+        - {type: Pods, value: 3, periodSeconds: 15}

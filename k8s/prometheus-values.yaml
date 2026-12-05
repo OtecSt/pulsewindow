@@ -1,0 +1,51 @@
+server:
+  persistentVolume:
+    enabled: false
+  retention: 6h
+  global:
+    scrape_interval: 5s
+    scrape_timeout: 4s
+    evaluation_interval: 5s
+  resources:
+    requests: {cpu: 100m, memory: 128Mi}
+    limits: {cpu: "1", memory: 384Mi}
+alertmanager:
+  enabled: true
+  persistence:
+    enabled: false
+  resources:
+    requests: {cpu: 10m, memory: 32Mi}
+    limits: {cpu: 200m, memory: 96Mi}
+  config:
+    global:
+      resolve_timeout: 1m
+    route:
+      receiver: local-dashboard
+      group_by: [alertname]
+      group_wait: 0s
+      group_interval: 10s
+      repeat_interval: 1m
+    receivers:
+      - name: local-dashboard
+kube-state-metrics:
+  enabled: true
+  resources:
+    requests: {cpu: 10m, memory: 32Mi}
+    limits: {cpu: 200m, memory: 96Mi}
+prometheus-node-exporter:
+  enabled: false
+prometheus-pushgateway:
+  enabled: false
+serverFiles:
+  alerting_rules.yml:
+    groups:
+      - name: pulsewindow
+        interval: 5s
+        rules:
+          - alert: PulseWindowAnomalies
+            expr: sum(increase(pulse_anomaly_events_total[1m])) > 5
+            labels:
+              severity: warning
+            annotations:
+              summary: More than five anomalous events per minute
+              description: Investigate CPU and RPS deviations in PulseWindow.

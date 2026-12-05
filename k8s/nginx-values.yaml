@@ -1,0 +1,14 @@
+controller:
+  replicaCount: 1
+  service:
+    type: NodePort
+    httpPort:
+      nodePort: 30080
+    httpsPort:
+      nodePort: 30443
+  resources:
+    requests: {cpu: 25m, memory: 48Mi}
+    limits: {cpu: 500m, memory: 128Mi}
+  ingressClass:
+    name: nginx
+    create: true

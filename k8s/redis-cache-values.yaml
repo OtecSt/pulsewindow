@@ -1,0 +1,27 @@
+architecture: standalone
+global:
+  security:
+    allowInsecureImages: true
+image:
+  registry: docker.io
+  repository: bitnamilegacy/redis
+  tag: 8.2.1-debian-12-r0
+auth:
+  enabled: true
+  existingSecret: pulsewindow-redis
+  existingSecretPasswordKey: redis-password
+commonConfiguration: |-
+  appendonly no
+  save ""
+  maxmemory 32mb
+  maxmemory-policy allkeys-lru
+master:
+  persistence:
+    enabled: false
+  resources:
+    requests:
+      cpu: 25m
+      memory: 32Mi
+    limits:
+      cpu: 500m
+      memory: 96Mi

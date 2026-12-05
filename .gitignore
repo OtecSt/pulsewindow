@@ -1,0 +1,7 @@
+.local/
+.DS_Store
+*.zip
+__pycache__/
+.presentation-draft/
+.codex-finalizer/
+node_modules/
