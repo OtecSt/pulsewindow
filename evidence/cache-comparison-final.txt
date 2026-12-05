@@ -1,0 +1,16 @@
+horizontalpodautoscaler.autoscaling/pulsewindow patched (no change)
+deployment "pulsewindow" successfully rolled out
+{"mode": "off", "failures": 0, "requests": 11454, "hits": 0, "mean_ms": 0.4278528465165008, "p50_ms": 0.369667, "p95_ms": 0.738209}
+{"mode": "on", "failures": 0, "requests": 14059, "hits": 14054, "mean_ms": 0.34807427861156554, "p50_ms": 0.293041, "p95_ms": 0.562834}
+{"mode": "on", "failures": 0, "requests": 14705, "hits": 14700, "mean_ms": 0.33226646140768445, "p50_ms": 0.292625, "p95_ms": 0.507042}
+{"mode": "off", "failures": 0, "requests": 11155, "hits": 0, "mean_ms": 0.4391830461676378, "p50_ms": 0.377333, "p95_ms": 0.760792}
+{"mode": "off", "failures": 0, "requests": 10957, "hits": 0, "mean_ms": 0.4469806526421466, "p50_ms": 0.386167, "p95_ms": 0.759917}
+{"mode": "on", "failures": 0, "requests": 12569, "hits": 12564, "mean_ms": 0.388799637839128, "p50_ms": 0.320459, "p95_ms": 0.703584}
+{"mode": "on", "failures": 0, "requests": 13293, "hits": 13288, "mean_ms": 0.36689737726623034, "p50_ms": 0.319125, "p95_ms": 0.605833}
+{"mode": "off", "failures": 0, "requests": 9137, "hits": 0, "mean_ms": 0.5373634117325161, "p50_ms": 0.428542, "p95_ms": 0.959792}
+{"method": "8 rounds x 5 s; ABBA ABBA; frozen 50-sample source; one persistent HTTP connection through NGINX; no ingestion during measurement", "source": "cache-1796443528114402000", "rounds": [{"mode": "off", "failures": 0, "requests": 11454, "hits": 0, "mean_ms": 0.4278528465165008, "p50_ms": 0.369667, "p95_ms": 0.738209}, {"mode": "on", "failures": 0, "requests": 14059, "hits": 14054, "mean_ms": 0.34807427861156554, "p50_ms": 0.293041, "p95_ms": 0.562834}, {"mode": "on", "failures": 0, "requests": 14705, "hits": 14700, "mean_ms": 0.33226646140768445, "p50_ms": 0.292625, "p95_ms": 0.507042}, {"mode": "off", "failures": 0, "requests": 11155, "hits": 0, "mean_ms": 0.4391830461676378, "p50_ms": 0.377333, "p95_ms": 0.760792}, {"mode": "off", "failures": 0, "requests": 10957, "hits": 0, "mean_ms": 0.4469806526421466, "p50_ms": 0.386167, "p95_ms": 0.759917}, {"mode": "on", "failures": 0, "requests": 12569, "hits": 12564, "mean_ms": 0.388799637839128, "p50_ms": 0.320459, "p95_ms": 0.703584}, {"mode": "on", "failures": 0, "requests": 13293, "hits": 13288, "mean_ms": 0.36689737726623034, "p50_ms": 0.319125, "p95_ms": 0.605833}, {"mode": "off", "failures": 0, "requests": 9137, "hits": 0, "mean_ms": 0.5373634117325161, "p50_ms": 0.428542, "p95_ms": 0.959792}], "off_mean_ms": 0.4628449892647003, "on_mean_ms": 0.3590094387811521, "reduction_percent": 22.434195657709672}
+off 12.77
+on 16.78
+on 17.35
+off 14.14
+horizontalpodautoscaler.autoscaling/pulsewindow patched

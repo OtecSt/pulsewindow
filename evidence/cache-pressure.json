@@ -1,0 +1,8 @@
+{
+  "test": "40 x 1MiB SET EX60 into 32MiB allkeys-lru cache",
+  "pipe": "All data transferred. Waiting for the last reply...\nLast reply received from server.\nerrors: 0, replies: 40\n",
+  "cache_evicted_keys": 17,
+  "state_evicted_keys": 0,
+  "state_version_before": 1,
+  "state_version_after": 1
+}

@@ -1,0 +1,73 @@
+{
+  "method": "8 rounds x 5 s; ABBA ABBA; frozen 50-sample source; one persistent HTTP connection through NGINX; no ingestion during measurement",
+  "source": "cache-1796443190231601000",
+  "rounds": [
+    {
+      "mode": "off",
+      "requests": 11106,
+      "hits": 0,
+      "mean_ms": 0.44245026913380153,
+      "p50_ms": 0.364958,
+      "p95_ms": 0.818
+    },
+    {
+      "mode": "on",
+      "requests": 12376,
+      "hits": 12371,
+      "mean_ms": 0.3959166563510019,
+      "p50_ms": 0.3429165,
+      "p95_ms": 0.654125
+    },
+    {
+      "mode": "on",
+      "requests": 12050,
+      "hits": 12045,
+      "mean_ms": 0.40704052207468877,
+      "p50_ms": 0.339125,
+      "p95_ms": 0.681708
+    },
+    {
+      "mode": "off",
+      "requests": 11371,
+      "hits": 0,
+      "mean_ms": 0.43139768410869755,
+      "p50_ms": 0.364417,
+      "p95_ms": 0.762
+    },
+    {
+      "mode": "off",
+      "requests": 10035,
+      "hits": 0,
+      "mean_ms": 0.4894941077229696,
+      "p50_ms": 0.369875,
+      "p95_ms": 0.950291
+    },
+    {
+      "mode": "on",
+      "requests": 12182,
+      "hits": 12177,
+      "mean_ms": 0.40221260425217537,
+      "p50_ms": 0.345583,
+      "p95_ms": 0.672167
+    },
+    {
+      "mode": "on",
+      "requests": 12364,
+      "hits": 12359,
+      "mean_ms": 0.3963453493206082,
+      "p50_ms": 0.335584,
+      "p95_ms": 0.687833
+    },
+    {
+      "mode": "off",
+      "requests": 11511,
+      "hits": 0,
+      "mean_ms": 0.4264699771522891,
+      "p50_ms": 0.363875,
+      "p95_ms": 0.728917
+    }
+  ],
+  "off_mean_ms": 0.44745300952943945,
+  "on_mean_ms": 0.4003787829996186,
+  "reduction_percent": 10.520484950883692
+}

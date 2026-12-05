@@ -15,10 +15,11 @@
 | Redis Helm / eviction | helm/charts/redis-22.0.7.tgz; state noeviction и cache allkeys-lru |
 | Prometheus, 3 Grafana dashboards | k8s/prometheus-values.yaml, dashboards/, evidence/screenshots |
 | Alertmanager>5/min | evidence/alerts.json + скриншот; только локальный receiver, без внешнего канала |
-| 500 RPS≈5мин | 150000 запросов,0 ошибок,p95=17ms,locust CSV/HTML/stdout |
-| ≥1000 успешных RPS | 1043.75,99.998% успешных,p95=16ms,6 транспортных ошибок сохранены |
+| 500 RPS≈5мин | Окончательная версия:150000 запросов,0 ошибок,p95=20ms,locust CSV/HTML/stdout |
+| ≥1000 успешных RPS | Окончательная версия:1049.80,99.986% успешных,p95=5ms,44 закрытия соединения сохранены |
 | pprof | evidence/cpu.pprof, pprof-top.txt;20s под нагрузкой |
 | Эффект кэша | evidence/cache-benchmark.json:22.43% для фиксированного чтения; cache-wrk/:ухудшение26.83% при насыщении, без универсальной гарантии |
+| Чистая установка | evidence/clean-install.txt: PASS после готовности чтения/записи; первый сбой сохранён |
 | Отчёт, презентация,10+ скриншотов | deliverables/ и evidence/screenshots/ |
 
 ## Ограничения

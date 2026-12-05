@@ -1,0 +1,24 @@
+{
+  "method": "ABBA; 2 threads,32 connections,15s per round; frozen window; through NGINX; no ingestion",
+  "rounds": [
+    {
+      "mode": "off",
+      "mean_ms": 12.77
+    },
+    {
+      "mode": "on",
+      "mean_ms": 16.78
+    },
+    {
+      "mode": "on",
+      "mean_ms": 17.35
+    },
+    {
+      "mode": "off",
+      "mean_ms": 14.14
+    }
+  ],
+  "off_mean_ms": 13.455,
+  "on_mean_ms": 17.065,
+  "reduction_percent": -26.830174656261622
+}

@@ -1,0 +1,13 @@
+NAME                                                    READY   STATUS    RESTARTS   AGE
+pod/cache-redis-master-0                                1/1     Running   0          2m31s
+pod/grafana-65f67455c9-9qnp5                            1/1     Running   0          60s
+pod/ingress-nginx-ingress-controller-65d8598758-975r7   1/1     Running   0          2m9s
+pod/monitor-alertmanager-0                              2/2     Running   0          117s
+pod/monitor-kube-state-metrics-55cc976d59-r4frw         1/1     Running   0          117s
+pod/monitor-prometheus-server-7c8467c9d8-f8tmm          2/2     Running   0          117s
+pod/pulsewindow-5955d7d4cb-h2gbg                        1/1     Running   0          3m7s
+pod/pulsewindow-5955d7d4cb-n44mj                        1/1     Running   0          2m30s
+pod/state-redis-master-0                                1/1     Running   0          3m6s
+
+NAME                                              REFERENCE                TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/pulsewindow   Deployment/pulsewindow   cpu: 14%/70%   2         5         2          3m7s

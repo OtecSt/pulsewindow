@@ -1,0 +1,16 @@
+?   	pulsewindow/cmd/quality	[no test files]
+?   	pulsewindow/cmd/server	[no test files]
+=== RUN   TestPreviousFiftyAndPush
+--- PASS: TestPreviousFiftyAndPush (0.00s)
+=== RUN   TestWarmupAndConstantStream
+--- PASS: TestWarmupAndConstantStream (0.00s)
+PASS
+ok  	pulsewindow/internal/analytics	1.010s
+?   	pulsewindow/internal/httpapi	[no test files]
+=== RUN   TestWorkersDrain
+--- PASS: TestWorkersDrain (0.00s)
+=== RUN   TestQueueOverflow
+--- PASS: TestQueueOverflow (0.00s)
+PASS
+ok  	pulsewindow/internal/stream	1.010s
+?   	pulsewindow/internal/telemetry	[no test files]

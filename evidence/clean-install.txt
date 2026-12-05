@@ -1,0 +1,327 @@
+Isolated source checkout; own disposable Kind cluster recreated. Existing unrelated Docker projects untouched.
+Deleting cluster "pulsewindow" ...
+Deleted nodes: ["pulsewindow-control-plane"]
+No kind clusters found.
+Creating cluster "pulsewindow" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+WARNING: Overriding docker network due to KIND_EXPERIMENTAL_DOCKER_NETWORK
+WARNING: Here be dragons! This is not supported currently.
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-pulsewindow"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-pulsewindow --kubeconfig /private/var/folders/9t/_04dg9sj2qd8kv0_wx3w5msr0000gn/T/pulsewindow-verify-rca4rfjz/source/.local/kubeconfig
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 409B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.26-bookworm
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.23
+#3 DONE 1.8s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 85B done
+#4 DONE 0.0s
+
+#5 [build 1/6] FROM docker.io/library/golang:1.26-bookworm@sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52
+#5 resolve docker.io/library/golang:1.26-bookworm@sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52 done
+#5 DONE 0.0s
+
+#6 [stage-1 1/3] FROM docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+#6 resolve docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 21.64kB done
+#7 DONE 0.0s
+
+#8 [build 2/6] WORKDIR /src
+#8 CACHED
+
+#9 [build 3/6] COPY go.mod go.sum ./
+#9 CACHED
+
+#10 [build 4/6] RUN go mod download
+#10 CACHED
+
+#11 [build 5/6] COPY . .
+#11 DONE 0.2s
+
+#12 [build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /server ./cmd/server
+#12 DONE 14.7s
+
+#13 [stage-1 2/3] RUN apk add --no-cache ca-certificates && adduser -D -u 10001 pulse
+#13 CACHED
+
+#14 [stage-1 3/3] COPY --from=build /server /usr/local/bin/pulsewindow
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:1769f7f77fb62a28f7684196f3c72be5b70f54856485f0946f310cdc0d6cf273 done
+#15 exporting config sha256:50a2796e2dc4fb4edd64a5c373a5ee38cce9f9b0fafaf1fdcab9f63b49e8cafa done
+#15 exporting attestation manifest sha256:40a94adf9c416749cc54dfaa90c605f60b78012c29900ba9c935dd8210337063 done
+#15 exporting manifest list sha256:d78db831f169df14a3961ba8a43e1c3f3cf83c388770b55fe25bcc3acbe2da9b done
+#15 naming to docker.io/library/pulsewindow:local done
+#15 unpacking to docker.io/library/pulsewindow:local done
+#15 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/yui8mpeodo46i2747t332u7fb
+Image: "pulsewindow:local" with ID "sha256:d78db831f169df14a3961ba8a43e1c3f3cf83c388770b55fe25bcc3acbe2da9b" not yet present on node "pulsewindow-control-plane", loading...
+namespace/pulsewindow created
+secret/pulsewindow-redis created
+configmap/pulsewindow created
+deployment.apps/pulsewindow created
+service/pulsewindow created
+ingress.networking.k8s.io/pulsewindow created
+horizontalpodautoscaler.autoscaling/pulsewindow created
+deployment.apps/pulsewindow restarted
+serviceaccount/metrics-server created
+clusterrole.rbac.authorization.k8s.io/system:aggregated-metrics-reader created
+clusterrole.rbac.authorization.k8s.io/system:metrics-server created
+rolebinding.rbac.authorization.k8s.io/metrics-server-auth-reader created
+clusterrolebinding.rbac.authorization.k8s.io/metrics-server:system:auth-delegator created
+clusterrolebinding.rbac.authorization.k8s.io/system:metrics-server created
+service/metrics-server created
+deployment.apps/metrics-server created
+apiservice.apiregistration.k8s.io/v1beta1.metrics.k8s.io created
+Release "state-redis" does not exist. Installing it now.
+NAME: state-redis
+LAST DEPLOYED: Sat Dec  5 09:27:09 2026
+NAMESPACE: pulsewindow
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+CHART NAME: redis
+CHART VERSION: 22.0.7
+APP VERSION: 8.2.1
+
+⚠ WARNING: Since August 28th, 2025, only a limited subset of images/charts are available for free.
+    Subscribe to Bitnami Secure Images to receive continued support and security updates.
+    More info at https://bitnami.com and https://github.com/bitnami/containers/issues/83267
+
+** Please be patient while the chart is being deployed **
+
+Redis&reg; can be accessed via port 6379 on the following DNS name from within your cluster:
+
+    state-redis-master.pulsewindow.svc.cluster.local
+
+
+
+To get your password run:
+
+    export REDIS_PASSWORD=$(kubectl get secret --namespace pulsewindow pulsewindow-redis -o jsonpath="{.data.redis-password}" | base64 -d)
+
+To connect to your Redis&reg; server:
+
+1. Run a Redis&reg; pod that you can use as a client:
+
+   kubectl run --namespace pulsewindow redis-client --restart='Never'  --env REDIS_PASSWORD=$REDIS_PASSWORD  --image docker.io/bitnamilegacy/redis:8.2.1-debian-12-r0 --command -- sleep infinity
+
+   Use the following command to attach to the pod:
+
+   kubectl exec --tty -i redis-client \
+   --namespace pulsewindow -- bash
+
+2. Connect using the Redis&reg; CLI:
+   REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli -h state-redis-master
+
+To connect to your database from outside the cluster execute the following commands:
+
+    kubectl port-forward --namespace pulsewindow svc/state-redis-master 6379:6379 &
+    REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli -h 127.0.0.1 -p 6379
+
+WARNING: There are "resources" sections in the chart not set. Using "resourcesPreset" is not recommended for production. For production installations, please set the following values according to your workload needs:
+  - replica.resources
++info https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+
+⚠ SECURITY WARNING: Original containers have been substituted. This Helm chart was designed, tested, and validated on multiple platforms using a specific set of Bitnami and Tanzu Application Catalog containers. Substituting other containers is likely to cause degraded security and performance, broken chart features, and missing environment variables.
+
+Substituted images detected:
+  - docker.io/bitnamilegacy/redis:8.2.1-debian-12-r0
+
+⚠ SECURITY WARNING: Verifying original container images was skipped. Please note this Helm chart was designed, tested, and validated on multiple platforms using a specific set of Bitnami and Bitnami Secure Images containers. Substituting other containers is likely to cause degraded security and performance, broken chart features, and missing environment variables.
+Release "cache-redis" does not exist. Installing it now.
+NAME: cache-redis
+LAST DEPLOYED: Sat Dec  5 09:27:44 2026
+NAMESPACE: pulsewindow
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+CHART NAME: redis
+CHART VERSION: 22.0.7
+APP VERSION: 8.2.1
+
+⚠ WARNING: Since August 28th, 2025, only a limited subset of images/charts are available for free.
+    Subscribe to Bitnami Secure Images to receive continued support and security updates.
+    More info at https://bitnami.com and https://github.com/bitnami/containers/issues/83267
+
+** Please be patient while the chart is being deployed **
+
+Redis&reg; can be accessed via port 6379 on the following DNS name from within your cluster:
+
+    cache-redis-master.pulsewindow.svc.cluster.local
+
+
+
+To get your password run:
+
+    export REDIS_PASSWORD=$(kubectl get secret --namespace pulsewindow pulsewindow-redis -o jsonpath="{.data.redis-password}" | base64 -d)
+
+To connect to your Redis&reg; server:
+
+1. Run a Redis&reg; pod that you can use as a client:
+
+   kubectl run --namespace pulsewindow redis-client --restart='Never'  --env REDIS_PASSWORD=$REDIS_PASSWORD  --image docker.io/bitnamilegacy/redis:8.2.1-debian-12-r0 --command -- sleep infinity
+
+   Use the following command to attach to the pod:
+
+   kubectl exec --tty -i redis-client \
+   --namespace pulsewindow -- bash
+
+2. Connect using the Redis&reg; CLI:
+   REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli -h cache-redis-master
+
+To connect to your database from outside the cluster execute the following commands:
+
+    kubectl port-forward --namespace pulsewindow svc/cache-redis-master 6379:6379 &
+    REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli -h 127.0.0.1 -p 6379
+
+WARNING: There are "resources" sections in the chart not set. Using "resourcesPreset" is not recommended for production. For production installations, please set the following values according to your workload needs:
+  - replica.resources
++info https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+
+⚠ SECURITY WARNING: Original containers have been substituted. This Helm chart was designed, tested, and validated on multiple platforms using a specific set of Bitnami and Tanzu Application Catalog containers. Substituting other containers is likely to cause degraded security and performance, broken chart features, and missing environment variables.
+
+Substituted images detected:
+  - docker.io/bitnamilegacy/redis:8.2.1-debian-12-r0
+
+⚠ SECURITY WARNING: Verifying original container images was skipped. Please note this Helm chart was designed, tested, and validated on multiple platforms using a specific set of Bitnami and Bitnami Secure Images containers. Substituting other containers is likely to cause degraded security and performance, broken chart features, and missing environment variables.
+Release "ingress" does not exist. Installing it now.
+NAME: ingress
+LAST DEPLOYED: Sat Dec  5 09:28:06 2026
+NAMESPACE: pulsewindow
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+NGINX Ingress Controller 5.8.1 has been installed.
+
+For release notes, see: https://docs.nginx.com/nginx-ingress-controller/changelog/
+
+For Helm installation instructions, see: https://docs.nginx.com/nginx-ingress-controller/install/helm/
+configmap/pulsewindow-dashboards created
+Release "monitor" does not exist. Installing it now.
+NAME: monitor
+LAST DEPLOYED: Sat Dec  5 09:28:18 2026
+NAMESPACE: pulsewindow
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+The Prometheus server can be accessed via port 80 on the following DNS name from within your cluster:
+monitor-prometheus-server.pulsewindow.svc.cluster.local
+
+
+Get the Prometheus server URL by running these commands in the same shell:
+  export POD_NAME=$(kubectl get pods --namespace pulsewindow -l "app.kubernetes.io/name=prometheus,app.kubernetes.io/instance=monitor" -o jsonpath="{.items[0].metadata.name}")
+  kubectl --namespace pulsewindow port-forward $POD_NAME 9090
+#################################################################################
+######   WARNING: Persistence is disabled!!! You will lose your data when   #####
+######            the Server pod is terminated.                             #####
+#################################################################################
+
+Prometheus alertmanager can be accessed via port 9093 on the following DNS name from within your cluster:
+monitor-alertmanager.pulsewindow.svc.cluster.local
+
+
+Get the Alertmanager URL by running these commands in the same shell:
+  export POD_NAME=$(kubectl get pods --namespace pulsewindow -l "app.kubernetes.io/name=alertmanager,app.kubernetes.io/instance=monitor" -o jsonpath="{.items[0].metadata.name}")
+  kubectl --namespace pulsewindow port-forward $POD_NAME 9093
+#################################################################################
+######   WARNING: Persistence is disabled!!! You will lose your data when   #####
+######            the Alertmanager pod is terminated.                       #####
+#################################################################################
+
+
+
+For more information on running Prometheus, visit:
+https://prometheus.io/
+Release "grafana" does not exist. Installing it now.
+level=WARN msg="this chart is deprecated"
+NAME: grafana
+LAST DEPLOYED: Sat Dec  5 09:29:14 2026
+NAMESPACE: pulsewindow
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+NOTES:
+1. Get your 'student' user password by running:
+
+   kubectl get secret --namespace pulsewindow grafana -o jsonpath="{.data.admin-password}" | base64 --decode ; echo
+
+
+2. The Grafana server can be accessed via port 80 on the following DNS name from within your cluster:
+
+   grafana.pulsewindow.svc.cluster.local
+
+   Get the Grafana URL to visit by running these commands in the same shell:
+     export POD_NAME=$(kubectl get pods --namespace pulsewindow -l "app.kubernetes.io/name=grafana,app.kubernetes.io/instance=grafana" -o jsonpath="{.items[0].metadata.name}")
+     kubectl --namespace pulsewindow port-forward $POD_NAME 3000
+
+3. Login with the password from step 1 and the username: student
+#################################################################################
+######   WARNING: Persistence is disabled!!! You will lose your data when   #####
+######            the Grafana pod is terminated.                            #####
+#################################################################################
+deployment "pulsewindow" successfully rolled out
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    19  100    19    0     0   6629      0 --:--:-- --:--:-- --:--:--  9500
+{"status":"ready"}
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   332  100   228  100   104  31452  14346 --:--:-- --:--:-- --:--:-- 47428
+{"result":{"source_id":"bootstrap","event_id":"1796444980","version":1,"status":"warming_up","window_count":0,"cpu_prediction":0,"rps_prediction":0,"cpu_z":0,"rps_z":0,"cpu_anomaly":false,"rps_anomaly":false},"duplicate":false}
+PASS: first 50 warming up; prediction uses previous 50 values
+PASS: 100 concurrent same-source events committed without lost updates
+PASS: 20 concurrent duplicate submissions cause exactly one update
+PASS: conflicting duplicate=409; invalid data=400; shared window=50
+FINAL_STATE {"source_id": "check-1796444980288776000", "version": 151, "window_count": 50, "cpu": {"mean": 40, "sigma": 0}, "rps": {"mean": 1000, "sigma": 0}, "as_of": "2026-12-05T04:29:40.421235047Z"}
+NAME                                                    READY   STATUS    RESTARTS   AGE
+pod/cache-redis-master-0                                1/1     Running   0          116s
+pod/grafana-65f67455c9-9qnp5                            1/1     Running   0          25s
+pod/ingress-nginx-ingress-controller-65d8598758-975r7   1/1     Running   0          94s
+pod/monitor-alertmanager-0                              2/2     Running   0          82s
+pod/monitor-kube-state-metrics-55cc976d59-r4frw         1/1     Running   0          82s
+pod/monitor-prometheus-server-7c8467c9d8-f8tmm          2/2     Running   0          82s
+pod/pulsewindow-5955d7d4cb-h2gbg                        1/1     Running   0          2m32s
+pod/pulsewindow-5955d7d4cb-n44mj                        1/1     Running   0          115s
+pod/state-redis-master-0                                1/1     Running   0          2m31s
+
+NAME                                              REFERENCE                TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/pulsewindow   Deployment/pulsewindow   cpu: 4%/70%   2         5         2          2m32s
+
+PASS: isolated build, fresh cluster installation, readiness and concurrent smoke tests.

@@ -1,0 +1,10 @@
+NAME                                                CPU(cores)   MEMORY(bytes)   
+cache-redis-master-0                                9m           9Mi             
+grafana-65f67455c9-9qnp5                            4m           151Mi           
+ingress-nginx-ingress-controller-65d8598758-975r7   2m           35Mi            
+monitor-alertmanager-0                              2m           21Mi            
+monitor-kube-state-metrics-55cc976d59-r4frw         2m           21Mi            
+monitor-prometheus-server-7c8467c9d8-f8tmm          21m          144Mi           
+pulsewindow-5955d7d4cb-h2gbg                        1m           8Mi             
+pulsewindow-5955d7d4cb-n44mj                        1m           8Mi             
+state-redis-master-0                                9m           9Mi             

@@ -1,0 +1,5 @@
+PASS: first 50 warming up; prediction uses previous 50 values
+PASS: 100 concurrent same-source events committed without lost updates
+PASS: 20 concurrent duplicate submissions cause exactly one update
+PASS: conflicting duplicate=409; invalid data=400; shared window=50
+FINAL_STATE {"source_id": "check-1796443403975534000", "version": 151, "window_count": 50, "cpu": {"mean": 40, "sigma": 0}, "rps": {"mean": 1000, "sigma": 0}, "as_of": "2026-12-05T04:03:24.142176595Z"}

@@ -1,0 +1,18 @@
+{"mode": "off", "requests": 11056, "hits": 0, "mean_ms": 0.444664416515919, "p50_ms": 0.3615625, "p95_ms": 0.861209}
+{"mode": "on", "requests": 14340, "hits": 14335, "mean_ms": 0.3411434532775453, "p50_ms": 0.289375, "p95_ms": 0.562583}
+{"mode": "on", "requests": 13712, "hits": 13707, "mean_ms": 0.3567647045653442, "p50_ms": 0.30133350000000003, "p95_ms": 0.609958}
+{"mode": "off", "requests": 11631, "hits": 0, "mean_ms": 0.4221633683260253, "p50_ms": 0.352208, "p95_ms": 0.78675}
+Traceback (most recent call last):
+  File "/Users/aleksandr/Documents/ChatGPT/PulseWindow/scripts/cache_benchmark.py", line 17, in <module>
+    t=time.perf_counter_ns();c.request('GET',url);r=c.getresponse();body=r.read();elapsed=(time.perf_counter_ns()-t)/1e6
+                                                    ~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/client.py", line 300, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response

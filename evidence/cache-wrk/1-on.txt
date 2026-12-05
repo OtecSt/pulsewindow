@@ -1,0 +1,14 @@
+wrk -t2 -c32 -d15s --latency; frozen source; through NGINX
+Running 15s test @ http://pulsewindow-control-plane:30080/analyze?source_id=cache-1796443528114402000
+  2 threads and 32 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    16.78ms   24.32ms 195.60ms   80.83%
+    Req/Sec     7.56k     1.82k   13.42k    76.33%
+  Latency Distribution
+     50%  803.00us
+     75%   30.57ms
+     90%   57.97ms
+     99%   77.99ms
+  226415 requests in 15.05s, 82.00MB read
+Requests/sec:  15039.84
+Transfer/sec:      5.45MB

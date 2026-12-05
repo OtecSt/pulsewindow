@@ -1,0 +1,5 @@
+LAST SEEN   TYPE     REASON              OBJECT                                MESSAGE
+5m41s       Normal   SuccessfulRescale   horizontalpodautoscaler/pulsewindow   New size: 4; reason: cpu resource utilization (percentage of request) above target
+5m26s       Normal   SuccessfulRescale   horizontalpodautoscaler/pulsewindow   New size: 5; reason: cpu resource utilization (percentage of request) above target
+5m26s       Normal   ScalingReplicaSet   deployment/pulsewindow                Scaled up replica set pulsewindow-7c46bc9ff6 from 4 to 5
+5m41s       Normal   ScalingReplicaSet   deployment/pulsewindow                Scaled up replica set pulsewindow-7c46bc9ff6 from 2 to 4

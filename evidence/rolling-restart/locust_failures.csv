@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/events,CatchResponseError('HTTP 0 connection closed.'),29,2026-12-05T04:25:27Z,2026-12-05T04:25:30Z
