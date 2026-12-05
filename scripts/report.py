@@ -48,8 +48,8 @@ def coverline(text,size=14,bold=False,before=0,after=0,align=WD_ALIGN_PARAGRAPH.
  p.paragraph_format.line_spacing=1.15
  run=p.add_run(text);run.font.size=Pt(size);run.bold=bold
  return p
-coverline('МИФИ',16,True,after=8)
-coverline('Отчёт по домашнему заданию',14,before=110,after=20)
+coverline('Онлайн-магистратура МИФИ\n«Разработка программного обеспечения»',16,True,after=8)
+coverline('Отчёт по домашнему заданию',14,before=92,after=20)
 coverline('Разработка и развертывание\nвысоконагруженного сервиса\nс ИИ-оптимизацией на Go в Kubernetes',18,True,after=16)
 coverline('Проект PulseWindow',14,after=0)
 p=coverline('Выполнил:\nПегов Александр Александрович',14,before=66,align=WD_ALIGN_PARAGRAPH.LEFT)
